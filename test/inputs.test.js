@@ -36,8 +36,12 @@ test("a misspelled boolean is rejected instead of being read as false", () => {
 	)
 })
 
-test("paths defaults to the workspace root", () => {
-	assert.deepEqual(pathsInput({}), ["."])
+test("paths defaults to the workspace root when the input is empty", () => {
+	assert.deepEqual(pathsInput({ INPUT_PATHS: "" }), ["."])
+})
+
+test("paths defaults to the workspace root when the input is only whitespace", () => {
+	assert.deepEqual(pathsInput({ INPUT_PATHS: "   \n\t  " }), ["."])
 })
 
 test("paths splits on whitespace and on newlines", () => {
